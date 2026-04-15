@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KL's Moto Customs</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <span class="logo-icon">🏍</span>
+    <span>KL<span>'s</span> Moto Customs</span>
+  </a>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('shop')" id="nav-shop">Shop</a>
+    <a onclick="showPage('sell')" id="nav-sell">Sell</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+    <div id="auth-logged-out">
+      <button class="btn-login" onclick="openModal('login-modal')">Login</button>
+    </div>
+    <div id="auth-logged-in" class="user-menu" style="display:none">
+      <div class="user-avatar" id="user-avatar" title="Profile">K</div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premium Motorcycle Marketplace</div>
+      <h1 class="hero-title">RIDE<br><em>HARDER.</em><br>CUSTOM<br>DEEPER.</h1>
+      <p class="hero-sub">
+        Hand-picked parts, gear, and custom accessories for riders who demand more.
+        Built by enthusiasts, for enthusiasts.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+        <button class="btn-secondary" onclick="showPage('sell')">Sell Your Parts</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number" id="stat-products">12</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Riders</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">FEATURED <span>PICKS</span></h2>
+      <button class="section-link" onclick="showPage('shop')">View All →</button>
+    </div>
+    <div class="products-grid" id="home-featured"></div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SHOP PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-shop">
+  <section class="section" style="margin-top:64px">
+    <div class="section-header">
+      <h2 class="section-title">THE <span>GARAGE</span></h2>
+      <span id="product-count"
+        style="color:var(--text3);font-size:0.85rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">
+      </span>
+    </div>
+    <div class="categories" id="category-filters"></div>
+    <div class="products-grid" id="shop-grid"></div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SELL / ADD PRODUCT PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-sell">
+  <section class="section" style="margin-top:64px">
+    <div class="section-header">
+      <h2 class="section-title">LIST YOUR <span>PARTS</span></h2>
+    </div>
+
+    <!-- Shown when logged out -->
+    <div id="sell-gate">
+      <div style="text-align:center;padding:3rem;background:var(--surface);border:1px solid var(--border);border-radius:2px">
+        <div style="font-size:3rem;margin-bottom:1rem">🔐</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:.5rem">LOGIN TO SELL</div>
+        <p style="color:var(--text2);margin-bottom:1.5rem">
+          Create an account to list your motorcycle parts and accessories.
+        </p>
+        <button class="btn-primary" onclick="openModal('login-modal')">Login / Register</button>
+      </div>
+    </div>
+
+    <!-- Shown when logged in -->
+    <div id="sell-form-container" style="display:none">
+      <div class="add-product-section">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label class="form-label">Product Name *</label>
+            <input class="form-input" id="p-name" placeholder="e.g. Akrapovic Exhaust Slip-On">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brand</label>
+            <input class="form-input" id="p-brand" placeholder="e.g. Akrapovic">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Price (₱) *</label>
+            <input class="form-input" id="p-price" type="number" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Original Price (optional)</label>
+            <input class="form-input" id="p-orig-price" type="number" placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select class="form-select" id="p-category">
+              <option value="">Select category</option>
+              <option>Exhaust</option>
+              <option>Suspension</option>
+              <option>Brakes</option>
+              <option>Lighting</option>
+              <option>Body &amp; Fairings</option>
+              <option>Engine</option>
+              <option>Wheels &amp; Tires</option>
+              <option>Riding Gear</option>
+              <option>Electronics</option>
+              <option>Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input class="form-input" id="p-stock" type="number" placeholder="1" value="1">
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="p-desc"
+              placeholder="Describe your product — condition, compatibility, specs..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Product Icon</label>
+            <div class="emoji-picker" id="emoji-picker">
+              <div class="emoji-opt selected" data-emoji="🔧">🔧</div>
+              <div class="emoji-opt" data-emoji="⚙️">⚙️</div>
+              <div class="emoji-opt" data-emoji="🛞">🛞</div>
+              <div class="emoji-opt" data-emoji="💡">💡</div>
+              <div class="emoji-opt" data-emoji="🏍">🏍</div>
+              <div class="emoji-opt" data-emoji="🦺">🦺</div>
+              <div class="emoji-opt" data-emoji="🔩">🔩</div>
+              <div class="emoji-opt" data-emoji="🎨">🎨</div>
+              <div class="emoji-opt" data-emoji="🪝">🪝</div>
+              <div class="emoji-opt" data-emoji="🔦">🔦</div>
+              <div class="emoji-opt" data-emoji="⛽">⛽</div>
+              <div class="emoji-opt" data-emoji="🏁">🏁</div>
+            </div>
+          </div>
+
+          <div class="form-group full"
+            style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;
+              font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;
+              font-size:0.85rem;color:var(--text2)">
+              <input type="checkbox" id="p-new" style="accent-color:var(--accent)"> Mark as NEW
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;
+              font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;
+              font-size:0.85rem;color:var(--text2)">
+              <input type="checkbox" id="p-sale" style="accent-color:var(--accent)"> On SALE
+            </label>
+          </div>
+
+        </div>
+        <button class="btn-submit" onclick="addProduct()">List Product</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CART SIDEBAR
+═══════════════════════════════════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">MY <span style="color:var(--accent)">CART</span></div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">₱0</span>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     LOGIN MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    <div class="modal-title">WELCOME <span>BACK</span></div>
+
+    <div class="login-tabs">
+      <button class="login-tab active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+      <button class="login-tab" id="tab-signup" onclick="switchTab('signup')">Register</button>
+    </div>
+
+    <!-- Sign In Form -->
+    <div id="signin-form" class="login-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="login-user" placeholder="e.g. rider_kl" value="rider_kl">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="login-pass" type="password" placeholder="••••••••" value="1234">
+      </div>
+      <button class="btn-full" onclick="login()">Sign In</button>
+      <div style="font-size:0.75rem;color:var(--text3);text-align:center">
+        Demo: any username + any password
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="signup-form" class="login-form" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="reg-name" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="reg-user" placeholder="Choose a username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="reg-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-full" onclick="register()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PRODUCT PREVIEW MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="preview-modal">
+  <div class="modal modal-large preview-modal">
+    <button class="modal-close" onclick="closeModal('preview-modal')">✕</button>
+    <div class="preview-body" id="preview-body"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CHECKOUT MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal modal-large">
+    <button class="modal-close" onclick="closeModal('checkout-modal')">✕</button>
+    <div id="checkout-content"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATION
+═══════════════════════════════════════════ -->
+<div id="toast"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="logo">KL<span>'s</span> Moto Customs</div>
+  <div>© 2025 KL's Moto Customs. All rights reserved.</div>
+  <div>Built for riders, by riders. 🏍</div>
+</footer>
+
+
+<!-- JavaScript (loaded last so DOM is ready) -->
+<script src="app.js"></script>
+
+</body>
+</html>
